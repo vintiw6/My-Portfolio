@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { profile, projects, skillCategories, experience } from "@/lib/data";
+import { SCREENSAVER_EVENT } from "../os/Screensaver";
 import type { AppCtx, AppId } from "../os/apps";
 
 const OPENABLE: AppId[] = ["welcome", "about", "projects", "skills", "experience", "contact", "snake"];
@@ -42,6 +43,7 @@ export function Terminal({ open, close, active }: AppCtx) {
           "  resume        open resume",
           "  contact       how to reach me",
           "  date          current date",
+          "  screensaver   take a breather",
           "  clear         clear screen",
           "  exit          close terminal"
         );
@@ -78,6 +80,9 @@ export function Terminal({ open, close, active }: AppCtx) {
       case "date":
         out.push(new Date().toString());
         break;
+      case "screensaver":
+        window.dispatchEvent(new Event(SCREENSAVER_EVENT));
+        break;
       case "clear":
       case "cls":
         setLines([]);
@@ -92,12 +97,12 @@ export function Terminal({ open, close, active }: AppCtx) {
       default:
         out.push(`'${name}' is not recognized as a command. Type 'help'.`);
     }
-    setLines((l) => [...l, `C:\\Users\\Vinayak> ${raw}`, ...out, ""]);
+    setLines((l) => [...l, `vinayak@system26 $ ${raw}`, ...out, ""]);
   };
 
   return (
     <div
-      className="min-h-full cursor-text p-3 font-['Lucida_Console','Courier_New',monospace] text-[13px] leading-[1.35] text-[#c0c0c0]"
+      className="terminal"
       onClick={() => inputRef.current?.focus()}
     >
       {lines.map((l, i) => (
@@ -115,7 +120,7 @@ export function Terminal({ open, close, active }: AppCtx) {
           setInput("");
         }}
       >
-        <span className="whitespace-pre">C:\Users\Vinayak&gt; </span>
+        <span className="whitespace-pre">vinayak@system26 $ </span>
         <input
           ref={inputRef}
           value={input}
@@ -133,7 +138,7 @@ export function Terminal({ open, close, active }: AppCtx) {
               setInput(i < 0 ? "" : history[i]);
             }
           }}
-          className="min-w-0 flex-1 border-0 bg-transparent p-0 font-[inherit] text-[13px] text-[#c0c0c0] caret-[#c0c0c0] outline-none"
+          className="terminal__input"
           aria-label="Terminal input"
           autoComplete="off"
           spellCheck={false}

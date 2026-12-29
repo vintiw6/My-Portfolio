@@ -32,25 +32,21 @@ export function Snake({ active }: AppCtx) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [score, setScore] = useState(0);
   const scoreRef = useRef(0);
-  const [best, setBest] = useState(0);
-
-  useEffect(() => {
-    setBest(readBest());
-  }, []);
+  const [best, setBest] = useState(readBest);
 
   const draw = useCallback(() => {
     const c = canvas.current;
     if (!c) return;
     const ctx = c.getContext("2d")!;
     const s = c.width / N;
-    ctx.fillStyle = "#0b1a0e";
+    ctx.fillStyle = "#1b1838";
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = "#12261a";
+    ctx.fillStyle = "#231f49";
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if ((i + j) % 2) ctx.fillRect(i * s, j * s, s, s);
-    ctx.fillStyle = "#d9826b";
+    ctx.fillStyle = "#e8505b";
     ctx.fillRect(food.current.x * s + 2, food.current.y * s + 2, s - 4, s - 4);
     snake.current.forEach((p, i) => {
-      ctx.fillStyle = i === 0 ? "#c9f0c5" : "#8ccf88";
+      ctx.fillStyle = i === 0 ? "#ffffff" : "#7fe3c8";
       ctx.fillRect(p.x * s + 1, p.y * s + 1, s - 2, s - 2);
     });
   }, []);
@@ -137,13 +133,13 @@ export function Snake({ active }: AppCtx) {
     phase === "over" ? `Game over — ${score} pts. Tap to retry` : "";
 
   return (
-    <div className="flex h-full flex-col items-center gap-2 p-3">
-      <div className="pixel flex w-full max-w-[400px] justify-between text-[22px] text-[#8ccf88]">
+    <div className="snake">
+      <div className="pixel flex w-full snake__col justify-between text-[1.4rem] text-[#7fe3c8]">
         <span>SCORE {String(score).padStart(4, "0")}</span>
         <span>HI {String(best).padStart(4, "0")}</span>
       </div>
       <div
-        className="relative aspect-square w-full max-w-[400px] min-h-0"
+        className="relative aspect-square w-full snake__col min-h-0"
         style={{ touchAction: "none" }}
         onClick={() => (phase === "idle" || phase === "over") && reset()}
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
@@ -156,14 +152,14 @@ export function Snake({ active }: AppCtx) {
           touch.current = null;
         }}
       >
-        <canvas ref={canvas} width={400} height={400} className="block h-full w-full border border-[#548b59]" style={{ imageRendering: "pixelated" }} />
+        <canvas ref={canvas} width={400} height={400} className="block h-full w-full " style={{ imageRendering: "pixelated" }} />
         {message && (
-          <div className="pixel absolute inset-0 grid place-items-center bg-[rgba(5,12,7,0.55)] p-4 text-center text-[24px] text-[#c9f0c5]">
+          <div className="pixel absolute inset-0 grid place-items-center bg-[rgba(20,18,58,0.7)] p-4 text-center text-[1.5rem] text-white">
             {message}
           </div>
         )}
       </div>
-      <p className="pixel m-0 text-[18px] text-[#5f9a5c]">Arrows / WASD to move · swipe on touch</p>
+      <p className="pixel m-0 text-[1.15rem] text-[#a5a1d6]">Arrows or WASD, or swipe</p>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/os/Icon";
+
 export const profile = {
   name: "Vinayak Tiwari",
   short: "Vinayak",
@@ -24,17 +26,20 @@ export const profile = {
 
 export type Project = {
   slug: string;
+  icon: IconName;
   title: string;
   description: string;
   tags: string[];
   github: string;
-  demo: string;
+  demo?: string; // a live, runnable demo only
+  writeup?: string;
   kind: "ml" | "web" | "data" | "game";
 };
 
 export const projects: Project[] = [
   {
     slug: "bias-auditor",
+    icon: "news",
     title: "Indian News Bias Auditor",
     description:
       "A real-time NLP pipeline that scrapes 8 major Indian news outlets daily and scores each article for political bias, emotional intensity, clickbait, and framing differences.",
@@ -45,26 +50,27 @@ export const projects: Project[] = [
   },
   {
     slug: "football-yolo",
+    icon: "ball",
     title: "Football Analysis using YOLO",
     description:
       "Real-time football analysis, tracking players and the ball using YOLO object detection models.",
     tags: ["YOLO", "Computer Vision", "Python", "Deep Learning"],
     github: "https://github.com/vintiw6/Football-Analysis-using-YOLO",
-    demo: "https://github.com/vintiw6/Football-Analysis-using-YOLO/blob/main/README.md",
     kind: "ml",
   },
   {
     slug: "brain-tumor",
+    icon: "brain",
     title: "Brain Tumor Detection",
     description:
       "Deep learning model for detecting brain tumors from MRI scans with high accuracy.",
     tags: ["Deep Learning", "Python", "Computer Vision", "VGG16"],
     github: "https://github.com/vintiw6/Brain-Tumor-Detection-Using-Deep-Learning/tree/main",
-    demo: "https://github.com/vintiw6/Brain-Tumor-Detection-Using-Deep-Learning/blob/main/README.md",
     kind: "ml",
   },
   {
     slug: "dessert-haven",
+    icon: "cake",
     title: "Dessert Haven Website",
     description:
       "A delightful website for a dessert shop featuring a responsive design and appetizing gallery.",
@@ -75,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     slug: "weather-app",
+    icon: "weather",
     title: "Weather App",
     description:
       "Real-time weather application consuming OpenWeatherMap API with pixel-perfect UI.",
@@ -85,16 +92,17 @@ export const projects: Project[] = [
   },
   {
     slug: "cc-validator",
+    icon: "card",
     title: "Credit Card Validator",
     description:
       "A secure tool to validate credit card numbers using the Luhn algorithm. Implements real-time validation and card type detection.",
     tags: ["Python", "Algorithm", "Security"],
     github: "https://github.com/vintiw6/Projects/tree/main/CreditCard-Validator",
-    demo: "https://github.com/vintiw6/Projects/tree/main/CreditCard-Validator",
     kind: "data",
   },
   {
     slug: "slot-machine",
+    icon: "slots",
     title: "Slot Machine",
     description:
       "A fun, interactive slot machine game built with pure JavaScript and CSS animations.",
@@ -105,22 +113,23 @@ export const projects: Project[] = [
   },
   {
     slug: "data-analysis",
+    icon: "chart",
     title: "Data Analysis Suite",
     description:
       "Collection of data analysis projects using Pandas and NumPy for insightful visualizations.",
     tags: ["Data Science", "Pandas", "NumPy"],
     github: "https://github.com/vintiw6/Projects/tree/main/DataAnalysis-Basic",
-    demo: "https://github.com/vintiw6/Projects/tree/main/DataAnalysis-Basic",
     kind: "data",
   },
   {
     slug: "football-data",
+    icon: "pitch",
     title: "Football Data Analysis",
     description:
       "In-depth analysis of football match data with visualizations and statistical insights.",
     tags: ["Data Analysis", "Python", "Visualization"],
     github: "https://github.com/vintiw6/Football-Data-Analysis",
-    demo: "https://github.com/vintiw6/Football-Data-Analysis/blob/main/Final_Analysis.md",
+    writeup: "https://github.com/vintiw6/Football-Data-Analysis/blob/main/Final_Analysis.md",
     kind: "data",
   },
 ];

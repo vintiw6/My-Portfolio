@@ -1,5 +1,6 @@
 import React from "react";
 import type { IconName } from "./Icon";
+import type { Tile } from "./layout";
 import { Welcome } from "../apps/Welcome";
 import { About } from "../apps/About";
 import { Projects } from "../apps/Projects";
@@ -8,7 +9,6 @@ import { Experience } from "../apps/Experience";
 import { Contact } from "../apps/Contact";
 import { Snake } from "../apps/Snake";
 import { Terminal } from "../apps/Terminal";
-import { projects } from "@/lib/data";
 
 export type AppId =
   | "welcome"
@@ -28,115 +28,28 @@ export type AppCtx = {
 
 type AppDef = {
   title: string;
-  label: string; // desktop icon label
   icon: IconName;
+  /** Size in rem when the window floats. */
   w: number;
   h: number;
-  menu?: string[];
-  bodyClass?: string;
-  status?: React.ReactNode;
+  /** Place in the opening layout, for the windows that are part of it. */
+  tile?: Tile;
   Component: React.ComponentType<AppCtx>;
 };
 
 export const APPS: Record<AppId, AppDef> = {
-  welcome: {
-    title: "Welcome.txt - Notepad",
-    label: "Welcome.txt",
-    icon: "welcome",
-    w: 560,
-    h: 470,
-    menu: ["File", "Edit", "Search", "Help"],
-    Component: Welcome,
-  },
-  about: {
-    title: "About Me",
-    label: "About Me",
-    icon: "about",
-    w: 680,
-    h: 520,
-    status: (
-      <>
-        <span>Profile loaded</span>
-        <span>Open to work</span>
-      </>
-    ),
-    Component: About,
-  },
-  projects: {
-    title: "C:\\Projects",
-    label: "Projects",
-    icon: "folder",
-    w: 640,
-    h: 460,
-    menu: ["File", "Edit", "View", "Go", "Help"],
-    bodyClass: "!overflow-hidden",
-    Component: Projects,
-  },
-  skills: {
-    title: "System Properties - Skills",
-    label: "Skills",
-    icon: "skills",
-    w: 480,
-    h: 580,
-    menu: [],
-    bodyClass: "window__body--face",
-    Component: Skills,
-  },
-  experience: {
-    title: "Experience Log",
-    label: "Experience",
-    icon: "experience",
-    w: 600,
-    h: 320,
-    bodyClass: "window__body--face",
-    Component: Experience,
-  },
-  contact: {
-    title: "New Message - Mail",
-    label: "Contact",
-    icon: "mail",
-    w: 560,
-    h: 440,
-    menu: ["File", "Edit", "Insert", "Help"],
-    bodyClass: "window__body--face",
-    Component: Contact,
-  },
-  snake: {
-    title: "Snake.exe",
-    label: "Snake.exe",
-    icon: "snake",
-    w: 440,
-    h: 560,
-    menu: ["Game", "Help"],
-    bodyClass: "window__body--dark",
-    Component: Snake,
-  },
-  terminal: {
-    title: "Command Prompt",
-    label: "Terminal",
-    icon: "terminal",
-    w: 620,
-    h: 400,
-    menu: [],
-    bodyClass: "window__body--dark",
-    status: (
-      <>
-        <span>{projects.length} projects indexed</span>
-        <span>Type &apos;help&apos;</span>
-      </>
-    ),
-    Component: Terminal,
-  },
+  projects: { title: "Projects", icon: "folder", w: 52, h: 38, tile: "main", Component: Projects },
+  about: { title: "About", icon: "about", w: 30, h: 32, tile: "top", Component: About },
+  contact: { title: "Contact", icon: "mail", w: 30, h: 28, tile: "bottom", Component: Contact },
+  skills: { title: "Skills", icon: "skills", w: 34, h: 30, Component: Skills },
+  experience: { title: "Experience", icon: "experience", w: 32, h: 20, Component: Experience },
+  snake: { title: "Snake", icon: "snake", w: 27, h: 35, Component: Snake },
+  terminal: { title: "Terminal", icon: "terminal", w: 40, h: 26, Component: Terminal },
+  welcome: { title: "Read Me", icon: "welcome", w: 32, h: 26, Component: Welcome },
 };
 
-export const DESKTOP: (AppId | "resume")[] = [
-  "welcome",
-  "about",
-  "projects",
-  "skills",
-  "experience",
-  "contact",
-  "resume",
-  "snake",
-  "terminal",
-];
+/** Always in the bar. The rest live in the system menu. */
+export const BAR_APPS: AppId[] = ["projects", "about", "skills", "experience", "contact"];
+export const EXTRA_APPS: AppId[] = ["snake", "terminal", "welcome"];
+/** Opened on arrival, in this order. */
+export const START_APPS: AppId[] = ["projects", "about", "contact"];
