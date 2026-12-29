@@ -1,6 +1,6 @@
 # Vinayak Tiwari's portfolio
 
-One live 3D landscape that passes from morning to night as you scroll.
+A dark study at night. The objects in the room are the projects, and the light follows the cursor.
 
 ## Run
 
@@ -11,12 +11,17 @@ npm run dev   # http://localhost:3000
 
 ## Where things live
 
-- `src/lib/data.ts` - all content (profile, projects, skills, experience). `featured: true` puts a project in Featured work.
-- `src/app/page.tsx` - the sections. `data-time` on a section sets its time of day, from 0 (morning) to 1 (night).
-- `src/lib/daylight.ts` - the colours and sun position for each time of day.
-- `src/components/scene/hillScene.ts` - the 3D scene: land, grass, flowers, sky, fireflies and camera.
-- `src/components/scene/Landscape.tsx` - connects scrolling to the scene. Draws less on slow devices, holds still
-  when reduced motion is on, and leaves a plain drawn hill if 3D is unavailable.
-- `src/app/globals.css` - type, layout and colours.
+- `src/lib/data.ts` - all content. `object` on a project ties it to something in the room; the rest are listed on the computer.
+- `src/components/room/Room.tsx` - the objects, camera, lights and text.
+- `src/components/room/Computer.tsx` - what the computer shows: about, more projects, skills, contact.
+- `src/components/room/scene.ts` - the WebGL shader that layers the lights.
+- `src/components/room/layout.json` - where each object sits in the picture. It must match the renders.
+- `public/room/` - the renders: one image per light, a `near-` close-up per object, and `still.webp`,
+  which shows while loading or when WebGL is unavailable.
+- `render/` - the 3D model of the room and the scripts that make those images.
 
-The earlier pixel-art desktop version is on the `pixel-os` branch.
+## Changing the room
+
+See `render/README.md`. Text on the medal plaques is part of the render, so it needs a new render to change.
+
+Earlier versions are on the `pixel-os` and `living-hill` branches.

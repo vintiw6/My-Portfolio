@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The room model and its render scripts, not part of the site.
+    "render/**",
   ]),
 ]);
 

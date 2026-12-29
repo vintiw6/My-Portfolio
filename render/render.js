@@ -1,0 +1,6 @@
+const {chromium}=require('playwright-core'),fs=require('fs');// usage: node render.js <all | name,name> [scale]. A scale such as 0.45 gives a quick draft.
+const [,,only='all',q='1']=process.argv,dir='out';process.chdir(__dirname);(async()=>{fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync('p.html','<!DOCTYPE html><body><script src="b.js"></script>');const jobs=JSON.parse(fs.readFileSync('jobs.json')).filter(j=>!only||only=='all'||only.split(',').includes(j.name));
+const b=await chromium.launch({channel:'msedge',args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--disable-background-timer-throttling']});
+const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///'+__dirname.replace(/\\/g,'/').replace(/ /g,'%20')+'/p.html');
+for(const j of jobs){j.w=Math.round(j.w*q);j.h=Math.round(j.h*q);if(+q<1)j.spp=Math.min(j.spp,20);const o=await p.evaluate(a=>job(a),{ms:9e5,...j});for(const k of['rgb','albedo','normal'])fs.writeFileSync(`${dir}/${j.name}.${k}`,Buffer.from(o[k],'base64'));fs.writeFileSync(`${dir}/${j.name}.json`,JSON.stringify({w:j.w,h:j.h}));fs.writeFileSync(dir+'/meta.json',JSON.stringify(o.meta));console.log(j.name,o.spp.toFixed(1),(o.t/1000).toFixed(0)+'s')}await b.close()})()

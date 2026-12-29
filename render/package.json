@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild scene.js --bundle --outfile=b.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.170.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.7.8"
+  }
+}

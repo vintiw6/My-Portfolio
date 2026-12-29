@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Gabarito, Golos_Text } from "next/font/google";
+import { Host_Grotesk, VT323 } from "next/font/google";
 import { profile } from "@/lib/data";
 import "./globals.css";
 
-const gabarito = Gabarito({ variable: "--font-gabarito", subsets: ["latin"], display: "swap" });
-const golos = Golos_Text({ variable: "--font-golos", subsets: ["latin"], display: "swap" });
+const host = Host_Grotesk({ variable: "--font-host", subsets: ["latin"], display: "swap" });
+const vt323 = VT323({ variable: "--font-vt323", weight: "400", subsets: ["latin"], display: "swap" });
 
 const title = `${profile.name}, ${profile.role}`;
 const description = profile.tagline;
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5fadee",
+  themeColor: "#050403",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${gabarito.variable} ${golos.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${host.variable} ${vt323.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

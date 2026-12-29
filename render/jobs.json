@@ -1,0 +1,13 @@
+[
+  {"name": "lamp", "w": 1600, "h": 900, "spp": 30, "lights": {"lamp": 1}},
+  {"name": "crt", "w": 1600, "h": 900, "spp": 20, "lights": {"crt": 1}},
+  {"name": "news", "w": 1600, "h": 900, "spp": 20, "lights": {"news": 1}},
+  {"name": "ball", "w": 1600, "h": 900, "spp": 20, "lights": {"ball": 1}},
+  {"name": "charts", "w": 1600, "h": 900, "spp": 20, "lights": {"charts": 1}},
+  {"name": "medals", "w": 1600, "h": 900, "spp": 20, "lights": {"medals": 1}},
+  {"name": "near-news", "w": 1920, "h": 1080, "spp": 30, "lights": {"lamp": 0.68, "crt": 1.44, "news": 3.2}, "view": [-0.01667, 0.50714, 0.49286, 1.01667]},
+  {"name": "near-ball", "w": 1920, "h": 1080, "spp": 30, "lights": {"lamp": 0.68, "crt": 1.44, "ball": 3.2}, "view": [0.56295, 0.60192, 0.97449, 1.01346]},
+  {"name": "near-charts", "w": 1920, "h": 1080, "spp": 30, "lights": {"lamp": 0.68, "crt": 1.44, "charts": 2.4}, "view": [0.12152, 0.09198, 0.60788, 0.57834]},
+  {"name": "near-medals", "w": 1920, "h": 1080, "spp": 30, "lights": {"lamp": 0.68, "crt": 1.44, "medals": 2.6}, "view": [0.46809, 0.15692, 0.82476, 0.51358]},
+  {"name": "near-crt", "w": 1920, "h": 1080, "spp": 30, "lights": {"lamp": 1.53, "crt": 3.2}, "view": [0.3837, 0.43211, 0.6163, 0.66472]}
+]

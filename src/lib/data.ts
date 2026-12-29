@@ -24,7 +24,8 @@ export const profile = {
 
 export type Project = {
   slug: string;
-  featured?: boolean;
+  /** Which object in the room opens this project. Projects without one are listed on the computer. */
+  object?: "news" | "ball" | "charts";
   title: string;
   description: string;
   tags: string[];
@@ -37,7 +38,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "bias-auditor",
-    featured: true,
+    object: "news",
     title: "Indian News Bias Auditor",
     description:
       "A real-time NLP pipeline that scrapes 8 major Indian news outlets daily and scores each article for political bias, emotional intensity, clickbait, and framing differences.",
@@ -48,7 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: "football-yolo",
-    featured: true,
+    object: "ball",
     title: "Football Analysis using YOLO",
     description:
       "Real-time football analysis, tracking players and the ball using YOLO object detection models.",
@@ -115,7 +116,7 @@ export const projects: Project[] = [
   },
   {
     slug: "football-data",
-    featured: true,
+    object: "charts",
     title: "Football Data Analysis",
     description:
       "In-depth analysis of football match data with visualizations and statistical insights.",
