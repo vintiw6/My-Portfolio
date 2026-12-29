@@ -1,7 +1,6 @@
-# System 26
+# Vinayak Tiwari's portfolio
 
-Vinayak Tiwari's portfolio, built as its own small pixel-art operating system: a tiled
-workspace on large screens and a retro home screen on phones.
+One live 3D landscape that passes from morning to night as you scroll.
 
 ## Run
 
@@ -12,15 +11,12 @@ npm run dev   # http://localhost:3000
 
 ## Where things live
 
-- `src/lib/data.ts` - all content (profile, projects, skills, experience). Edit this to update the site.
-- `src/components/os/layout.ts` - how windows are arranged on each screen size, and where the phone layout starts.
-- `src/components/os/apps.tsx` - app registry: titles, icons, sizes, and which windows open on arrival.
-- `src/components/os/` - the OS itself: `Desktop` (window manager), `Window`, `Bar`, `SystemMenu`, `PhoneHome`, `BootScreen`, `Screensaver`, `Wallpaper`.
-- `src/components/os/Icon.tsx` - 16x16 pixel icons, drawn as text grids.
-- `src/components/apps/` - one component per app.
-- `src/lib/sound.ts` - synthesised UI sounds, off by default (System 26 menu).
-- `src/app/globals.css` - colours, type and all styling. Sizes are in rem and the root size grows with the screen.
-- `public/wallpaper-*.png` - wallpaper art; `Wallpaper.tsx` lists where each one's stars and disc are.
+- `src/lib/data.ts` - all content (profile, projects, skills, experience). `featured: true` puts a project in Featured work.
+- `src/app/page.tsx` - the sections. `data-time` on a section sets its time of day, from 0 (morning) to 1 (night).
+- `src/lib/daylight.ts` - the colours and sun position for each time of day.
+- `src/components/scene/hillScene.ts` - the 3D scene: land, grass, flowers, sky, fireflies and camera.
+- `src/components/scene/Landscape.tsx` - connects scrolling to the scene. Draws less on slow devices, holds still
+  when reduced motion is on, and leaves a plain drawn hill if 3D is unavailable.
+- `src/app/globals.css` - type, layout and colours.
 
-The boot screen shows once per browser session; Shut down in the System 26 menu replays it.
-The screensaver starts after 90 seconds idle, or from the menu.
+The earlier pixel-art desktop version is on the `pixel-os` branch.
